@@ -1,22 +1,12 @@
-
 <?php
 use App\Http\Controllers\ProdukController;
-
-//UTS Kasus Data Berita
 use App\Http\Controllers\BeritaController;
-Route::get('/berita', [BeritaController::class, 'index'])
-    ->name('berita.index');
-
-Route::get('/berita/create', [BeritaController::class, 'create'])
-    ->name('berita.create');
-
-Route::post('/berita', [BeritaController::class, 'store'])
-    ->name('berita.store');
-
-//jurusan 
 use App\Http\Controllers\JurusanController;
+use App\Http\Controllers\MataKuliahController;
+use App\Http\Controllers\MahasiswaController;
 use Illuminate\Support\Facades\Route;
 
+// Jurusan
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
 
@@ -26,13 +16,27 @@ Route::get('/jurusan/create', [JurusanController::class, 'create'])
 Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 
-// Route Detail harus diletakkan paling bawah
-Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
+// Route Edit dan Update Jurusan
+Route::get('/jurusan/{id}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
 
-//Mata Kuliah 
-use App\Http\Controllers\MataKuliahController;
+Route::put('/jurusan/{id}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
 
-// Route Mata Kuliah
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
+    ->name('jurusan.show');
+
+// UTS Kasus Data Berita
+Route::get('/berita', [BeritaController::class, 'index'])
+    ->name('berita.index');
+
+Route::get('/berita/create', [BeritaController::class, 'create'])
+    ->name('berita.create');
+
+Route::post('/berita', [BeritaController::class, 'store'])
+    ->name('berita.store');
+
+// Mata Kuliah
 Route::get('/matakuliah', [MataKuliahController::class, 'index'])
     ->name('matakuliah.index');
 
@@ -46,9 +50,7 @@ Route::get('/matakuliah/{id}', [MataKuliahController::class, 'show'])
     ->name('matakuliah.show');
 
 
-//mahasiswa
-use App\Http\Controllers\MahasiswaController;
-
+// Mahasiswa
 Route::get('/profil', [MahasiswaController::class, 'profil'])
     ->name('mahasiswa.profil');
 
@@ -62,13 +64,13 @@ Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])
 // Route Produk
 Route::resource('produk', ProdukController::class);
 
+
+// Halaman Utama
 Route::get('/', function () {
     return view('welcome');
 });
 
-//Route sederhana
-
-//Route sederhana
+// Route Sederhana
 Route::get('/sapa', function () {
     return 'Selamat datang di Aplikasi Perpustakaan Kampus!';
 });
@@ -81,8 +83,7 @@ Route::get('/info', fn () => [
     'framework' => 'Laravel 13',
 ]);
 
-//Route dengan parameter
-
+// Route dengan Parameter
 Route::get('/anggota/{nama}', function (string $nama) {
     return "Anggota perpustakaan: {$nama}";
 });
@@ -95,7 +96,8 @@ Route::get('/buku/{kategori}/tahun/{tahun}', function (string $kategori, int $ta
     return "Buku kategori {$kategori} terbitan tahun {$tahun}";
 });
 
-//Pembatasan parameter (constraint)
+
+// Pembatasan Parameter (Constraint)
 Route::get('/peminjaman/{id}', function (int $id) {
     return "Detail peminjaman nomor {$id}";
 })->whereNumber('id');
@@ -112,27 +114,31 @@ Route::get('/status/{status}', function (string $status) {
     return "Status peminjaman: {$status}";
 })->whereIn('status', ['dipinjam', 'dikembalikan', 'terlambat']);
 
-//Route langsung ke View dan Named Route
+
+// Route Langsung ke View dan Named Route
 Route::view('/layanan', 'layanan')->name('layanan');
 
 Route::get('/bantuan', function () {
     return view('bantuan', ['telepon' => '(024) 1234567']);
 })->name('bantuan');
 
-//Route Group dan Prefix
+
+// Route Group dan Prefix
 Route::prefix('petugas')->name('petugas.')->group(function () {
 
-Route::get('/beranda', fn () => 'Beranda Petugas')
-->name('beranda');
+    Route::get('/beranda', fn () => 'Beranda Petugas')
+        ->name('beranda');
 
-Route::get('/laporan', fn () => 'Laporan Peminjaman')
-->name('laporan');
+    Route::get('/laporan', fn () => 'Laporan Peminjaman')
+        ->name('laporan');
 
-Route::get('/anggota/{id}', fn (int $id) => "Anggota petugas nomor {$id}")
-->name('anggota');
+    Route::get('/anggota/{id}', fn (int $id) => "Anggota petugas nomor {$id}")
+        ->name('anggota');
+
 });
 
-//Redirect dan Fallback
+
+// Redirect dan Fallback
 Route::redirect('/home', '/');
 
 Route::permanentRedirect('/katalog-lama', '/info');

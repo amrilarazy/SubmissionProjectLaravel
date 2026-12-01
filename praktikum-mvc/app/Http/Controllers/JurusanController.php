@@ -1,7 +1,5 @@
 <?php
-
 namespace App\Http\Controllers;
-
 use App\Models\Jurusan;
 use Illuminate\Http\Request;
 
@@ -31,14 +29,51 @@ class JurusanController extends Controller
         $request->validate([
             'kode' => 'required|string|max:20|unique:jurusans,kode',
             'nama' => 'required|string|max:100',
+            'jenjang' => 'required|string|max:20',
+            'akreditasi' => 'required|string|max:20',
+            'keterangan' => 'required|string',
         ]);
 
         Jurusan::create([
             'kode' => $request->kode,
             'nama' => $request->nama,
+            'jenjang' => $request->jenjang,
+            'akreditasi' => $request->akreditasi,
+            'keterangan' => $request->keterangan,
         ]);
 
         return redirect()->route('jurusan.index')
             ->with('success', 'Data jurusan berhasil ditambahkan.');
+    }
+
+    public function edit($id)
+    {
+        $jurusan = Jurusan::findOrFail($id);
+
+        return view('jurusan.edit', compact('jurusan'));
+    }
+
+    public function update(Request $request, $id)
+    {
+        $jurusan = Jurusan::findOrFail($id);
+
+        $request->validate([
+            'kode' => 'required|string|max:20|unique:jurusans,kode,' . $id,
+            'nama' => 'required|string|max:100',
+            'jenjang' => 'required|string|max:20',
+            'akreditasi' => 'required|string|max:20',
+            'keterangan' => 'required|string',
+        ]);
+
+        $jurusan->update([
+            'kode' => $request->kode,
+            'nama' => $request->nama,
+            'jenjang' => $request->jenjang,
+            'akreditasi' => $request->akreditasi,
+            'keterangan' => $request->keterangan,
+        ]);
+
+        return redirect()->route('jurusan.index')
+            ->with('success', 'Data jurusan berhasil diperbarui.');
     }
 }
