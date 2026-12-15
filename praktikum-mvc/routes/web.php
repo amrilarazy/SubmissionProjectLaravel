@@ -16,6 +16,8 @@ Route::controller(PeminjamanController::class)->group(function () {
     Route::get('/aktif', 'aktif');
     Route::get('/jumlah', 'jumlah');
 });
+
+    
 // Jurusan
 Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');
